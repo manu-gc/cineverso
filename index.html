@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cineverso - Catálogo</title>
+<style>
+  body { font-family: sans-serif; background:#111; color:#eee; padding:20px; }
+  h1 { text-align:center; margin-bottom:20px; }
+  .catalogo { display:flex; flex-wrap: wrap; gap:10px; justify-content:center; }
+  .filme-card { background:#222; width:150px; cursor:pointer; border-radius:5px; overflow:hidden; }
+  .filme-card img { width:100%; height:220px; object-fit:cover; }
+  .filme-info { padding:8px; font-size:14px; }
+  .trailer-area { max-width:800px; margin:30px auto 0; text-align:center; }
+  iframe { width:100%; height:400px; border:none; border-radius:6px; }
+  a.assistir-btn { display:inline-block; margin-top:10px; padding:10px 20px; background:#e50914; color:#fff; border-radius:20px; text-decoration:none; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>Cineverso</h1>
+
+<div class="catalogo" id="catalogo"></div>
+
+<div class="trailer-area" id="trailerArea" style="display:none;">
+  <h2 id="trailerTitulo"></h2>
+  <iframe id="trailerVideo" src="" allowfullscreen></iframe>
+  <br />
+  <a href="#" target="_blank" id="assistirBtn" class="assistir-btn">Assistir</a>
+</div>
+
+<script>
+const filmes = [
+  {titulo:"Invocação do Mal", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/xeTiCbdnvV15k3kqt5rNmcgPQD4.jpg", trailer:"https://www.youtube.com/embed/k10ETZ41q5o", assistir:"https://www.netflix.com/title/70298381"},
+  {titulo:"Stranger Things", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg", trailer:"https://www.youtube.com/embed/b9EkMc79ZSU", assistir:"https://www.netflix.com/title/80057281"},
+  {titulo:"La Casa de Papel", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg", trailer:"https://www.youtube.com/embed/2QZP4AdETq4", assistir:"https://www.netflix.com/title/80192098"},
+  {titulo:"O Poderoso Chefão", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/rPdtLWNsZmAtoZl9PK7S2wE3qiS.jpg", trailer:"https://www.youtube.com/embed/sY1S34973zA", assistir:"https://www.youtube.com/watch?v=sY1S34973zA"},
+  {titulo:"Breaking Bad", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", trailer:"https://www.youtube.com/embed/HhesaQXLuRY", assistir:"https://www.netflix.com/title/70143836"},
+  {titulo:"Vingadores: Ultimato", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/or06FN3Dka5tukK1e9sl16pB3iy.jpg", trailer:"https://www.youtube.com/embed/TcMBFSGVi1c", assistir:"https://www.disneyplus.com/movies/avengers-endgame/3TcTMLo0u7iL"},
+  {titulo:"Game of Thrones", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg", trailer:"https://www.youtube.com/embed/BpJYNVhGf1s", assistir:"https://www.hbo.com/game-of-thrones"},
+  {titulo:"Interstellar", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg", trailer:"https://www.youtube.com/embed/zSWdZVtXT7E", assistir:"https://www.netflix.com/title/70305903"},
+  {titulo:"Stranger Things 2", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg", trailer:"https://www.youtube.com/embed/b9EkMc79ZSU", assistir:"https://www.netflix.com/title/80057281"},
+  {titulo:"Dark", img:"https://image.tmdb.org/t/p/w300_and_h450_bestv2/ApbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg", trailer:"https://www.youtube.com/embed/GxEE2VnaM3k", assistir:"https://www.netflix.com/title/80100172"},
+];
+
+const catalogoEl = document.getElementById('catalogo');
+const trailerArea = document.getElementById('trailerArea');
+const trailerTitulo = document.getElementById('trailerTitulo');
+const trailerVideo = document.getElementById('trailerVideo');
+const assistirBtn = document.getElementById('assistirBtn');
+
+function criarCard(filme, idx) {
+  const div = document.createElement('div');
+  div.className = 'filme-card';
+  div.innerHTML = `
+    <img src="${filme.img}" alt="${filme.titulo}" />
+    <div class="filme-info">${filme.titulo}</div>
+  `;
+  div.onclick = () => {
+    trailerTitulo.textContent = filme.titulo;
+    trailerVideo.src = filme.trailer + "?autoplay=1";
+    assistirBtn.href = filme.assistir;
+    trailerArea.style.display = 'block';
+    window.scrollTo({ top: trailerArea.offsetTop - 20, behavior: 'smooth' });
+  };
+  return div;
+}
+
+filmes.forEach((f,i) => catalogoEl.appendChild(criarCard(f,i)));
+</script>
+
+</body>
+</html>
